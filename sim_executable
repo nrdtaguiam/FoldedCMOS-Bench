@@ -1,0 +1,99 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x61d28370ef90 .scope module, "tb_logic_folding" "tb_logic_folding" 2 3;
+ .timescale -9 -12;
+v0x61d28373a700_0 .var "a", 0 0;
+v0x61d28373a7f0_0 .var "b", 0 0;
+v0x61d28373a900_0 .net "out_fold", 0 0, L_0x61d28373b320;  1 drivers
+v0x61d28373a9a0_0 .net "out_trad", 0 0, L_0x61d28373ae10;  1 drivers
+E_0x61d28371faf0 .event anyedge, v0x61d283739ec0_0;
+E_0x61d28371fd80 .event anyedge, v0x61d28373a5c0_0;
+S_0x61d283721430 .scope module, "u_fold" "folded_pipeline" 2 16, 3 3 0, S_0x61d28370ef90;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "out";
+L_0x61d28373afa0/d .functor AND 1, v0x61d28373a700_0, v0x61d28373a7f0_0, C4<1>, C4<1>;
+L_0x61d28373afa0 .delay 1 (1000,1000,1000) L_0x61d28373afa0/d;
+L_0x61d28373b060/d .functor NOT 1, L_0x61d28373afa0, C4<0>, C4<0>, C4<0>;
+L_0x61d28373b060 .delay 1 (800,800,800) L_0x61d28373b060/d;
+L_0x61d28373b1c0/d .functor OR 1, L_0x61d28373afa0, L_0x61d28373b060, C4<0>, C4<0>;
+L_0x61d28373b1c0 .delay 1 (1200,1200,1200) L_0x61d28373b1c0/d;
+L_0x61d28373b320/d .functor AND 1, L_0x61d28373b1c0, v0x61d28373a700_0, C4<1>, C4<1>;
+L_0x61d28373b320 .delay 1 (1000,1000,1000) L_0x61d28373b320/d;
+v0x61d283721660_0 .net "a", 0 0, v0x61d28373a700_0;  1 drivers
+v0x61d283739b90_0 .net "b", 0 0, v0x61d28373a7f0_0;  1 drivers
+v0x61d283739c50_0 .net "n1", 0 0, L_0x61d28373afa0;  1 drivers
+v0x61d283739cf0_0 .net "n2", 0 0, L_0x61d28373b060;  1 drivers
+v0x61d283739db0_0 .net "n3", 0 0, L_0x61d28373b1c0;  1 drivers
+v0x61d283739ec0_0 .net "out", 0 0, L_0x61d28373b320;  alias, 1 drivers
+S_0x61d28373a000 .scope module, "u_trad" "traditional_pipeline" 2 10, 4 3 0, S_0x61d28370ef90;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "out";
+L_0x61d28373aa40/d .functor AND 1, v0x61d28373a700_0, v0x61d28373a7f0_0, C4<1>, C4<1>;
+L_0x61d28373aa40 .delay 1 (5000,5000,5000) L_0x61d28373aa40/d;
+L_0x61d28373ab50/d .functor NOT 1, L_0x61d28373aa40, C4<0>, C4<0>, C4<0>;
+L_0x61d28373ab50 .delay 1 (4000,4000,4000) L_0x61d28373ab50/d;
+L_0x61d28373acb0/d .functor OR 1, L_0x61d28373aa40, L_0x61d28373ab50, C4<0>, C4<0>;
+L_0x61d28373acb0 .delay 1 (6000,6000,6000) L_0x61d28373acb0/d;
+L_0x61d28373ae10/d .functor AND 1, L_0x61d28373acb0, v0x61d28373a700_0, C4<1>, C4<1>;
+L_0x61d28373ae10 .delay 1 (5000,5000,5000) L_0x61d28373ae10/d;
+v0x61d28373a230_0 .net "a", 0 0, v0x61d28373a700_0;  alias, 1 drivers
+v0x61d28373a2f0_0 .net "b", 0 0, v0x61d28373a7f0_0;  alias, 1 drivers
+v0x61d28373a390_0 .net "n1", 0 0, L_0x61d28373aa40;  1 drivers
+v0x61d28373a430_0 .net "n2", 0 0, L_0x61d28373ab50;  1 drivers
+v0x61d28373a4d0_0 .net "n3", 0 0, L_0x61d28373acb0;  1 drivers
+v0x61d28373a5c0_0 .net "out", 0 0, L_0x61d28373ae10;  alias, 1 drivers
+    .scope S_0x61d28370ef90;
+T_0 ;
+    %vpi_call 2 23 "$dumpfile", "sim_dump.vcd" {0 0 0};
+    %vpi_call 2 24 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x61d28370ef90 {0 0 0};
+    %vpi_call 2 27 "$display", "Time: %0t | Initializing inputs a=0, b=0", $time {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x61d28373a700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x61d28373a7f0_0, 0, 1;
+    %delay 50000, 0;
+    %vpi_call 2 31 "$display", "Time: %0t | Applying inputs a=1, b=1", $time {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x61d28373a700_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x61d28373a7f0_0, 0, 1;
+    %delay 50000, 0;
+    %vpi_call 2 36 "$display", "Time: %0t | Applying inputs a=1, b=0", $time {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x61d28373a700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x61d28373a7f0_0, 0, 1;
+    %delay 50000, 0;
+    %vpi_call 2 40 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x61d28370ef90;
+T_1 ;
+    %wait E_0x61d28371fd80;
+    %vpi_call 2 45 "$display", "Time: %0t | Traditional Output changed to %b", $time, v0x61d28373a9a0_0 {0 0 0};
+    %jmp T_1;
+    .thread T_1, $push;
+    .scope S_0x61d28370ef90;
+T_2 ;
+    %wait E_0x61d28371faf0;
+    %vpi_call 2 49 "$display", "Time: %0t | Folded Output changed to %b", $time, v0x61d28373a900_0 {0 0 0};
+    %jmp T_2;
+    .thread T_2, $push;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "tb_logic_folding.v";
+    "folded_pipeline.v";
+    "traditional_pipeline.v";

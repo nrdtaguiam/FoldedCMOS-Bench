@@ -1,0 +1,214 @@
+$date
+	Sun May 31 13:58:32 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_logic_folding $end
+$var wire 1 ! out_trad $end
+$var wire 1 " out_fold $end
+$var reg 1 # a $end
+$var reg 1 $ b $end
+$var reg 1 % clk $end
+$scope module u_fold $end
+$var wire 1 # a $end
+$var wire 1 $ b $end
+$var wire 1 % clk $end
+$var wire 1 & comb_out $end
+$var wire 1 ' n1 $end
+$var wire 1 ( n2 $end
+$var wire 1 ) n3 $end
+$var reg 1 * a_reg $end
+$var reg 1 + b_reg $end
+$var reg 1 " out $end
+$upscope $end
+$scope module u_trad $end
+$var wire 1 # a $end
+$var wire 1 $ b $end
+$var wire 1 % clk $end
+$var wire 1 , comb_out $end
+$var wire 1 - n1 $end
+$var wire 1 . n2 $end
+$var wire 1 / n3 $end
+$var reg 1 0 a_reg $end
+$var reg 1 1 b_reg $end
+$var reg 1 ! out $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+x1
+x0
+x/
+x.
+x-
+x,
+x+
+x*
+x)
+x(
+x'
+x&
+0%
+0$
+0#
+x"
+x!
+$end
+#2000
+01
+00
+0+
+0*
+1%
+#2200
+1'
+#2400
+0(
+#2700
+1)
+#3000
+1&
+1-
+#4000
+1$
+1#
+0.
+0%
+#5500
+1/
+#6000
+1"
+1+
+1*
+11
+10
+1%
+#6200
+0'
+#6300
+0&
+#6400
+1(
+#6700
+0)
+#7000
+1&
+0-
+#7500
+0,
+#8000
+0$
+1.
+0%
+#9500
+0/
+#10000
+01
+0!
+0+
+1%
+#10300
+0&
+#12000
+1$
+0#
+0%
+#14000
+0"
+1+
+0*
+11
+00
+1%
+#14200
+1'
+#14300
+1&
+#14400
+0(
+#14700
+1)
+#15000
+0&
+1-
+#15500
+1,
+#16000
+1#
+0.
+0%
+#17500
+1/
+#18000
+10
+1!
+1*
+1%
+#18200
+0'
+#18400
+1(
+#18700
+0)
+#19000
+1&
+0-
+0,
+#20000
+0$
+0#
+1.
+0%
+#21500
+0/
+#22000
+1"
+0+
+0*
+0!
+01
+00
+1%
+#22200
+1'
+#22300
+0&
+#22400
+0(
+#22700
+1)
+#23000
+1&
+1-
+#24000
+0.
+0%
+#25500
+1/
+#26000
+1%
+#27000
+1,
+#28000
+0%
+#30000
+1!
+1%
+#32000
+0%
+#34000
+1%
+#36000
+0%
+#38000
+1%
+#40000
+0%
